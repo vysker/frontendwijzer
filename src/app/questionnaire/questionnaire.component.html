@@ -1,0 +1,25 @@
+<div class="question-progress-bar">
+  <button (click)="previous()" [disabled]="!hasPrevious()" class="previous-question">Vorige</button>
+  <span class="question-tracker">Vraag {{ questionPointer + 1 }} van de {{ propertyService.properties.length }}</span>
+  <button (click)="next()" [disabled]="!hasNext()" class="next-question">Volgende</button>
+</div>
+
+<ul class="questions">
+  <li *ngFor="let property of propertyService.properties">
+    <h2>{{ property.name }}</h2>
+    <div>{{ property.description }}</div>
+
+    <button *ngFor="let option of answerOptions" (click)="answer(property, option)">
+      {{ option.label }}
+    </button>
+
+    <button (click)="toggleInfoDrawer()" class="info-drawer-button">Kijk wat de technieken zeggen</button>
+    <div class="info-drawer" *ngIf="infoDrawerExpanded">
+      <div *ngFor="let technology of technologyService.technologies" class="technology">
+        <img src="{{ technology.logo }}" alt="{{ technology.name }}" title="{{ technology.name }} logo" />
+        <h3>{{ technology.name }}</h3>
+        <span>{{ technology.getPropertyInfo(property) }}</span>
+      </div>
+    </div>
+  </li>
+</ul>
